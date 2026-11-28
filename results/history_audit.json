@@ -1,0 +1,643 @@
+{
+  "inputs": {
+    "history_file": "board_stats.txt",
+    "history_sha256": "f50afca6596dacdc5c2a156bf1b2d241355b5ebdf8945580bf55209000c7c9dc",
+    "dictionary_file": "scrabble_official_enable1.txt",
+    "dictionary_sha256": "3f16130220645692ed49c7134e24a18504c2ca55b3c012f7290e3e77c63b1a89",
+    "dictionary_words_minimum_three_letters": 172727
+  },
+  "rules": {
+    "diagonal_adjacency": true,
+    "tile_reuse": false,
+    "qu_tile": "two letters, one physical tile",
+    "dot": "exactly one letter",
+    "minimum_letters": 3,
+    "maximum_letters": "dictionary and board limits only",
+    "percentiles": "linear interpolation at p * (n - 1)"
+  },
+  "complete_rows": 270,
+  "sections": [
+    {
+      "section": 0,
+      "line": 2,
+      "dice": "[A,A,E,E,G,N,][A,B,B,J,O,O,][A,C,H,O,P,S,][A,F,F,K,P,S,][A,O,O,T,T,W,][C,I,M,O,T,U,][D,E,I,L,R,X,][D,E,L,R,V,Y,][D,I,S,T,T,Y,][E,E,G,H,N,W,][E,E,I,N,S,U,][E,H,R,T,V,W,][E,I,O,S,S,T,][E,L,R,T,T,Y,][H,I,M,N,U,Qu,][H,L,N,N,R,Z,]",
+      "complete_rows": 22,
+      "kinds": {
+        "ordinary": 22,
+        "dot": 0,
+        "hyphen": 0
+      }
+    },
+    {
+      "section": 1,
+      "line": 26,
+      "dice": "[-,A,E,E,G,N,][A,B,B,J,O,O,][A,C,H,O,P,S,][A,F,F,K,P,S,][A,O,O,T,T,W,][C,I,M,O,T,U,][D,E,I,L,R,X,][D,E,L,R,V,Y,][D,I,S,T,T,Y,][E,E,G,H,N,W,][E,E,I,N,S,U,][E,H,R,T,V,W,][E,I,O,S,S,T,][E,L,R,T,T,Y,][H,I,M,N,U,Qu,][H,L,N,N,R,Z,]",
+      "complete_rows": 104,
+      "kinds": {
+        "ordinary": 90,
+        "dot": 0,
+        "hyphen": 14
+      }
+    },
+    {
+      "section": 2,
+      "line": 133,
+      "dice": "[.,A,E,E,G,N,][A,B,B,J,O,O,][A,C,H,O,P,S,][A,F,F,K,P,S,][A,O,O,T,T,W,][C,I,M,O,T,U,][D,E,I,L,R,X,][D,E,L,R,V,Y,][D,I,S,T,T,Y,][E,E,G,H,N,W,][E,E,I,N,S,U,][E,H,R,T,V,W,][E,I,O,S,S,T,][E,L,R,T,T,Y,][H,I,M,N,U,Qu,][H,L,N,N,R,Z,]",
+      "complete_rows": 42,
+      "kinds": {
+        "ordinary": 36,
+        "dot": 6,
+        "hyphen": 0
+      }
+    },
+    {
+      "section": 3,
+      "line": 177,
+      "dice": "[.,A,E,E,G,N,][A,B,B,J,O,O,][A,C,H,O,P,S,][A,F,F,K,P,S,][A,O,O,T,T,W,][C,I,M,O,T,U,][D,E,I,L,R,X,][D,E,L,R,V,Y,][D,I,S,T,T,Y,][E,E,G,H,N,W,][E,E,I,N,S,U,][E,H,R,T,V,W,][E,I,O,S,S,T,][E,L,R,T,T,Y,][H,I,M,N,U,Qu,][H,L,N,N,R,Z,]",
+      "complete_rows": 102,
+      "kinds": {
+        "ordinary": 86,
+        "dot": 16,
+        "hyphen": 0
+      }
+    }
+  ],
+  "incomplete_rows": [
+    {
+      "line": 25,
+      "section": 0,
+      "board": [
+        "N",
+        "H",
+        "S",
+        "T",
+        "T",
+        "Y",
+        "E",
+        "B",
+        "A",
+        "N",
+        "O",
+        "E",
+        "R",
+        "I",
+        "E",
+        "D"
+      ],
+      "reason": "unfinished row: missing count or word list"
+    },
+    {
+      "line": 176,
+      "section": 2,
+      "board": [
+        "O",
+        ".",
+        "N",
+        "V",
+        "T",
+        "R",
+        "F",
+        "Y",
+        "S",
+        "T",
+        "H",
+        "Y",
+        "T",
+        "S",
+        "E",
+        "T"
+      ],
+      "reason": "unfinished row: missing count or word list"
+    }
+  ],
+  "reported_count_mismatches": [],
+  "duplicate_rows": [
+    {
+      "line": 28,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 74,
+      "list_count": 74,
+      "unique_count": 63
+    },
+    {
+      "line": 32,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 301,
+      "list_count": 301,
+      "unique_count": 279
+    },
+    {
+      "line": 56,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 178,
+      "list_count": 178,
+      "unique_count": 153
+    },
+    {
+      "line": 65,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 126,
+      "list_count": 126,
+      "unique_count": 119
+    },
+    {
+      "line": 68,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 203,
+      "list_count": 203,
+      "unique_count": 197
+    },
+    {
+      "line": 75,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 562,
+      "list_count": 562,
+      "unique_count": 510
+    },
+    {
+      "line": 80,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 179,
+      "list_count": 179,
+      "unique_count": 152
+    },
+    {
+      "line": 89,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 230,
+      "list_count": 230,
+      "unique_count": 203
+    },
+    {
+      "line": 91,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 223,
+      "list_count": 223,
+      "unique_count": 204
+    },
+    {
+      "line": 92,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 308,
+      "list_count": 308,
+      "unique_count": 277
+    },
+    {
+      "line": 121,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 451,
+      "list_count": 451,
+      "unique_count": 433
+    },
+    {
+      "line": 122,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 221,
+      "list_count": 221,
+      "unique_count": 217
+    },
+    {
+      "line": 124,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 97,
+      "list_count": 97,
+      "unique_count": 92
+    },
+    {
+      "line": 129,
+      "section": 1,
+      "kind": "hyphen",
+      "reported_count": 323,
+      "list_count": 323,
+      "unique_count": 304
+    }
+  ],
+  "groups": {
+    "ordinary": {
+      "boards": 234,
+      "reported_counts": {
+        "n": 234,
+        "mean": 74.19658119658119,
+        "median": 68.0,
+        "p10": 35.3,
+        "p90": 120.0,
+        "min": 8,
+        "max": 200
+      },
+      "logged_unique_counts": {
+        "n": 234,
+        "mean": 74.19658119658119,
+        "median": 68.0,
+        "p10": 35.3,
+        "p90": 120.0,
+        "min": 8,
+        "max": 200
+      },
+      "rows_with_duplicates": 0,
+      "recounted_boards": 234,
+      "incorrect_word_sets": 231,
+      "missing_word_occurrences": 4259,
+      "false_positive_occurrences": 0,
+      "exact_counts_by_minimum_letters": {
+        "3": {
+          "n": 234,
+          "mean": 92.3974358974359,
+          "median": 83.5,
+          "p10": 42.0,
+          "p90": 157.40000000000003,
+          "min": 10,
+          "max": 279
+        },
+        "4": {
+          "n": 234,
+          "mean": 58.29059829059829,
+          "median": 50.0,
+          "p10": 19.0,
+          "p90": 109.40000000000003,
+          "min": 3,
+          "max": 217
+        },
+        "5": {
+          "n": 234,
+          "mean": 24.188034188034187,
+          "median": 19.0,
+          "p10": 5.0,
+          "p90": 53.0,
+          "min": 0,
+          "max": 109
+        }
+      }
+    },
+    "dot": {
+      "boards": 22,
+      "reported_counts": {
+        "n": 22,
+        "mean": 377.54545454545456,
+        "median": 302.0,
+        "p10": 164.1,
+        "p90": 684.2,
+        "min": 116,
+        "max": 900
+      },
+      "logged_unique_counts": {
+        "n": 22,
+        "mean": 377.54545454545456,
+        "median": 302.0,
+        "p10": 164.1,
+        "p90": 684.2,
+        "min": 116,
+        "max": 900
+      },
+      "rows_with_duplicates": 0,
+      "recounted_boards": 22,
+      "incorrect_word_sets": 19,
+      "missing_word_occurrences": 121,
+      "false_positive_occurrences": 0,
+      "exact_counts_by_minimum_letters": {
+        "3": {
+          "n": 22,
+          "mean": 383.04545454545456,
+          "median": 311.0,
+          "p10": 166.5,
+          "p90": 685.2,
+          "min": 131,
+          "max": 900
+        },
+        "4": {
+          "n": 22,
+          "mean": 263.22727272727275,
+          "median": 215.0,
+          "p10": 97.5,
+          "p90": 495.8000000000002,
+          "min": 75,
+          "max": 673
+        },
+        "5": {
+          "n": 22,
+          "mean": 123.18181818181819,
+          "median": 101.0,
+          "p10": 29.2,
+          "p90": 267.0000000000002,
+          "min": 25,
+          "max": 382
+        }
+      }
+    },
+    "hyphen": {
+      "boards": 14,
+      "reported_counts": {
+        "n": 14,
+        "mean": 248.28571428571428,
+        "median": 222.0,
+        "p10": 105.7,
+        "p90": 412.60000000000014,
+        "min": 74,
+        "max": 562
+      },
+      "logged_unique_counts": {
+        "n": 14,
+        "mean": 228.78571428571428,
+        "median": 203.5,
+        "p10": 100.1,
+        "p90": 394.3000000000001,
+        "min": 63,
+        "max": 510
+      },
+      "rows_with_duplicates": 14,
+      "recount_note": "Not recounted: legacy '-' consumed two endpoints and had source-pattern length restrictions that differ from the corrected solver's rules."
+    }
+  },
+  "recount_summary": {
+    "boards": 256,
+    "incorrect_word_sets": 250,
+    "missing_word_occurrences": 4380,
+    "false_positive_occurrences": 0
+  },
+  "discrepancy_examples": [
+    {
+      "line": 3,
+      "kind": "ordinary",
+      "board": [
+        "B",
+        "W",
+        "E",
+        "T",
+        "E",
+        "E",
+        "L",
+        "S",
+        "N",
+        "O",
+        "V",
+        "E",
+        "W",
+        "F",
+        "O",
+        "X"
+      ],
+      "logged_unique_count": 112,
+      "exact_count": 154,
+      "missing_word_count": 42,
+      "missing_examples": [
+        "been",
+        "beetles",
+        "beets",
+        "beeves",
+        "bels",
+        "belts",
+        "bevels",
+        "eels",
+        "elves",
+        "enols",
+        "eves",
+        "ewes"
+      ],
+      "false_positive_examples": []
+    },
+    {
+      "line": 4,
+      "kind": "ordinary",
+      "board": [
+        "O",
+        "C",
+        "I",
+        "V",
+        "H",
+        "Y",
+        "D",
+        "W",
+        "O",
+        "S",
+        "A",
+        "N",
+        "G",
+        "S",
+        "I",
+        "E"
+      ],
+      "logged_unique_count": 77,
+      "exact_count": 107,
+      "missing_word_count": 30,
+      "missing_examples": [
+        "ands",
+        "ashy",
+        "ays",
+        "cohogs",
+        "coys",
+        "daisy",
+        "danish",
+        "dashy",
+        "ends",
+        "endways",
+        "goys",
+        "hoyas"
+      ],
+      "false_positive_examples": []
+    },
+    {
+      "line": 5,
+      "kind": "ordinary",
+      "board": [
+        "V",
+        "I",
+        "T",
+        "N",
+        "L",
+        "T",
+        "P",
+        "T",
+        "H",
+        "T",
+        "I",
+        "E",
+        "U",
+        "A",
+        "O",
+        "N"
+      ],
+      "logged_unique_count": 67,
+      "exact_count": 68,
+      "missing_word_count": 1,
+      "missing_examples": [
+        "litten"
+      ],
+      "false_positive_examples": []
+    },
+    {
+      "line": 6,
+      "kind": "ordinary",
+      "board": [
+        "V",
+        "O",
+        "E",
+        "H",
+        "E",
+        "E",
+        "E",
+        "I",
+        "E",
+        "T",
+        "Y",
+        "F",
+        "S",
+        "O",
+        "Y",
+        "N"
+      ],
+      "logged_unique_count": 32,
+      "exact_count": 42,
+      "missing_word_count": 10,
+      "missing_examples": [
+        "fetes",
+        "fets",
+        "hets",
+        "stey",
+        "tees",
+        "tyees",
+        "vees",
+        "vetoes",
+        "vets",
+        "yeh"
+      ],
+      "false_positive_examples": []
+    },
+    {
+      "line": 7,
+      "kind": "ordinary",
+      "board": [
+        "S",
+        "T",
+        "A",
+        "I",
+        "Y",
+        "L",
+        "W",
+        "O",
+        "P",
+        "T",
+        "N",
+        "U",
+        "U",
+        "V",
+        "S",
+        "O"
+      ],
+      "logged_unique_count": 42,
+      "exact_count": 65,
+      "missing_word_count": 23,
+      "missing_examples": [
+        "alts",
+        "awls",
+        "awns",
+        "ions",
+        "lats",
+        "lawns",
+        "nowts",
+        "nus",
+        "oats",
+        "only",
+        "owls",
+        "owns"
+      ],
+      "false_positive_examples": []
+    }
+  ],
+  "historical_readme_examples": [
+    {
+      "name": "historical_easiest",
+      "historical_claimed_count": 236,
+      "board": [
+        [
+          "R",
+          "E",
+          "S",
+          "C"
+        ],
+        [
+          "H",
+          "G",
+          "N",
+          "E"
+        ],
+        [
+          "I",
+          "R",
+          "A",
+          "T"
+        ],
+        [
+          "P",
+          "B",
+          "E",
+          "T"
+        ]
+      ],
+      "correct_count": 308
+    },
+    {
+      "name": "historical_hardest",
+      "historical_claimed_count": 9,
+      "board": [
+        [
+          "S",
+          "S",
+          "X",
+          "K"
+        ],
+        [
+          "D",
+          "S",
+          "N",
+          "T"
+        ],
+        [
+          "W",
+          "V",
+          "G",
+          "T"
+        ],
+        [
+          "H",
+          "A",
+          "Z",
+          "W"
+        ]
+      ],
+      "correct_count": 12,
+      "words": [
+        "hag",
+        "hags",
+        "haw",
+        "haws",
+        "swag",
+        "vaw",
+        "vaws",
+        "wag",
+        "wags",
+        "wha",
+        "zag",
+        "zags"
+      ]
+    }
+  ],
+  "limitations": [
+    "These are unpaired historical samples, including only 22 completed dot boards.",
+    "The old ordinary-prefix bug rejects exact dictionary words without longer extensions.",
+    "The old eight-source-character cutoff also rejects valid long words.",
+    "Hyphen log deduplication does not establish whether its word sets were complete.",
+    "Historical claimed README counts are constants; the README may now be corrected."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "units": "mm",
+  "expected_size_mm": 16.0,
+  "vertex_weld_tolerance_mm": 1e-05,
+  "limitations": "Topology checks do not establish glyph readability, printer fit, print settings, or statistical balance.",
+  "all_valid": true,
+  "meshes": [
+    {
+      "file": "regex_die_ae_16mm.stl",
+      "sha256": "5bd0b84b3608d6377f386eaa0bbe8d4abaaafcdab0e7cc9e8884a090d4c96742",
+      "valid": true,
+      "triangles": 3320,
+      "welded_vertices": 1662,
+      "edges": 4980,
+      "euler_characteristic": 2,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "degenerate_triangles": 0,
+      "surface_components": 1,
+      "bounds_mm": [
+        [
+          -7.999999046325684,
+          -7.999999046325684,
+          9.5367431640625e-07
+        ],
+        [
+          7.999999046325684,
+          7.999999046325684,
+          15.999999046325684
+        ]
+      ],
+      "dimensions_mm": [
+        15.999998092651367,
+        15.999998092651367,
+        15.999998092651367
+      ],
+      "signed_volume_mm3": 3933.0089347859102,
+      "errors": []
+    },
+    {
+      "file": "regex_die_rst_16mm.stl",
+      "sha256": "413b8364fa0f854beaf88e64d999cce63977c52ae37967353a8b67a246f00fce",
+      "valid": true,
+      "triangles": 3368,
+      "welded_vertices": 1686,
+      "edges": 5052,
+      "euler_characteristic": 2,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "degenerate_triangles": 0,
+      "surface_components": 1,
+      "bounds_mm": [
+        [
+          -7.999999046325684,
+          -7.999999046325684,
+          9.5367431640625e-07
+        ],
+        [
+          7.999999046325684,
+          7.999999046325684,
+          15.999999046325684
+        ]
+      ],
+      "dimensions_mm": [
+        15.999998092651367,
+        15.999998092651367,
+        15.999998092651367
+      ],
+      "signed_volume_mm3": 3934.8798765832407,
+      "errors": []
+    }
+  ]
+}

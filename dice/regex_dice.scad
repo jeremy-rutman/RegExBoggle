@@ -1,0 +1,59 @@
+// Regex Boggle replacement die. Dimensions are millimetres.
+// Change wildcard to "[rst]", or override with openscad -D.
+// Replaces one A face of the repository's AAEEGN die; use one variant at a time.
+
+wildcard = "[ae]";
+die_size = 16;
+edge_radius = 0.8;
+engraving_depth = 0.6;
+letter_size = 8.5;
+wildcard_width = 11.5;
+letter_font = "DejaVu Sans:style=Bold";
+$fn = 40;
+
+assert(die_size >= 12, "Use a die at least 12 mm across for readable lettering");
+assert(edge_radius > 0 && edge_radius < die_size / 4);
+assert(engraving_depth > 0 && engraving_depth < edge_radius);
+assert(wildcard == "[ae]" || wildcard == "[rst]");
+
+module rounded_body() {
+    minkowski() {
+        cube(die_size - 2 * edge_radius, center = true);
+        // Normalize the tessellated sphere's bounding box: OpenSCAD's sampled
+        // sphere otherwise makes the final die slightly undersized and floats
+        // its base a few microns above the build plate.
+        resize([2 * edge_radius, 2 * edge_radius, 2 * edge_radius])
+            sphere(r = edge_radius);
+    }
+}
+
+module face_cut(label, rotation, is_wildcard = false) {
+    // Local +Z points OUT of the face. Only proper rotations are used, so
+    // every inscription reads correctly from outside, including the bottom.
+    rotate(rotation)
+        translate([0, 0, die_size / 2 - engraving_depth])
+            linear_extrude(height = engraving_depth + 0.2, convexity = 10)
+                if (is_wildcard)
+                    resize([wildcard_width * die_size / 16, 0], auto = true)
+                        text(label, size = 5, font = letter_font,
+                             halign = "center", valign = "center", spacing = 1.05);
+                else
+                    text(label, size = letter_size * die_size / 16,
+                         font = letter_font, halign = "center", valign = "center");
+}
+
+module regex_die() {
+    // Positive Z sits on the top; the final translation puts the base at Z=0.
+    translate([0, 0, die_size / 2])
+        difference() {
+            rounded_body();
+            face_cut(wildcard, [0, 0, 0], true);   // top
+            face_cut("N", [180, 0, 0]);            // bottom
+            face_cut("A", [90, 0, 0]);             // front (-Y)
+            face_cut("E", [90, 0, 90]);            // right (+X)
+            face_cut("E", [90, 0, 180]);           // back (+Y)
+            face_cut("G", [90, 0, 270]);           // left (-X)
+        }
+}
+
+regex_die();
