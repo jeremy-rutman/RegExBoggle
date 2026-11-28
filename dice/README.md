@@ -1,7 +1,15 @@
 # Printable regex dice
 
-Two alternative replacements for the repository's `A A E E G N` die. Each
-replaces one `A` with a wildcard; its other five faces are `A E E G N`.
+Two replacements for **different** standard dice in the repository:
+
+| Model | Standard die | Replaced face | New six faces |
+| --- | --- | --- | --- |
+| `[ae]` | Die 1: `A A E E G N` | One `E` | `A A E [ae] G N` |
+| `[rst]` | Die 5: `A O O T T W` | One `T` | `A O O T [rst] W` |
+
+Across all 96 faces of `STANDARD_DIES`, `R` appears **5** times, `S` **6**
+times, and `T` **9** times. Thus the `[rst]` wildcard replaces `T`, the most
+common of those three letters. Both classes include the letter they replace.
 
 - [Download the [ae] die](regex_die_ae_16mm.stl)
 - [Download the [rst] die](regex_die_rst_16mm.stl)
@@ -12,19 +20,19 @@ five ordinary letters are uppercase; wildcard labels are exactly `[ae]` and
 `[rst]`. STL coordinates use millimetres. The bottom face is positioned at Z=0
 within STL float precision, ready to place on a slicer's build plate.
 
-| Face | Label |
-| --- | --- |
-| Top (+Z) | `[ae]` or `[rst]` |
-| Front (−Y) | A |
-| Right (+X) | E |
-| Back (+Y) | E |
-| Left (−X) | G |
-| Bottom (−Z) | N |
+| Face | `[ae]` die | `[rst]` die |
+| --- | --- | --- |
+| Top (+Z) | `[ae]` | `[rst]` |
+| Front (−Y) | A | A |
+| Right (+X) | A | O |
+| Back (+Y) | E | O |
+| Left (−X) | G | T |
+| Bottom (−Z) | N | W |
 
-These designs put the wildcard on **one of six faces**, rather than
-guaranteeing a wildcard on every board. Both are replacements for the same
-standard die; the earlier one-special-tile experiment does not measure using
-both together in one board.
+These designs put the wildcard on **one of six faces** of each die, rather
+than guaranteeing a wildcard on every board. They can replace standard dice
+1 and 5 together. The earlier word-count tables do not measure this exact
+two-die configuration.
 
 ![All six exterior views of each actual STL](face_layout.png)
 

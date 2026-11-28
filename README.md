@@ -18,6 +18,10 @@ variant. Recommendations remain provisional until timed human playtests.
 
 Printable 16 mm replacement dice with `[ae]` and `[rst]` faces, editable CAD
 source, and a six-face preview are in [dice/](dice/README.md).
+The printable set replaces one `E` on `A A E E G N` and one `T` on
+`A O O T T W`; `T` is the most frequent of `R`, `S`, and `T` in the standard
+dice. These are two different physical dice, and the tables below do not
+measure that exact paired replacement configuration.
 
 Do not start with unrestricted `.`, multiple dots, variable-length wildcard
 faces, or the legacy infix `-`. In particular, distinguish postfix `*` (repeat

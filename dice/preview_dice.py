@@ -16,12 +16,17 @@ from validate_stl import read_stl
 
 
 FACES = (
-    ("Top (+Z): wildcard", (1, 0, 0), (0, 1, 0)),
-    ("Front (−Y): A", (1, 0, 0), (0, 0, 1)),
-    ("Right (+X): E", (0, 1, 0), (0, 0, 1)),
-    ("Back (+Y): E", (-1, 0, 0), (0, 0, 1)),
-    ("Left (−X): G", (0, -1, 0), (0, 0, 1)),
-    ("Bottom (−Z): N", (1, 0, 0), (0, -1, 0)),
+    ("Top (+Z)", (1, 0, 0), (0, 1, 0)),
+    ("Front (−Y)", (1, 0, 0), (0, 0, 1)),
+    ("Right (+X)", (0, 1, 0), (0, 0, 1)),
+    ("Back (+Y)", (-1, 0, 0), (0, 0, 1)),
+    ("Left (−X)", (0, -1, 0), (0, 0, 1)),
+    ("Bottom (−Z)", (1, 0, 0), (0, -1, 0)),
+)
+
+DICE = (
+    ("ae", "[ae]: replaces E on die 1", ("[ae]", "A", "A", "E", "G", "N")),
+    ("rst", "[rst]: replaces T on die 5", ("[rst]", "A", "O", "O", "T", "W")),
 )
 
 
@@ -94,16 +99,16 @@ def render_sheet(directory: Path, output: Path, *, resolution: int = 400):
     figure.patch.set_facecolor("white")
     figure.subplots_adjust(left=0.035, right=0.985, top=0.77, bottom=0.13,
                            wspace=0.09, hspace=0.40)
-    for row, kind in enumerate(("ae", "rst")):
+    for row, (kind, title, labels) in enumerate(DICE):
         path = directory / f"regex_die_{kind}_16mm.stl"
         triangles = np.asarray(read_stl(path), dtype=float)
-        for column, (caption, right, up) in enumerate(FACES):
+        for column, ((direction, right, up), label) in enumerate(zip(FACES, labels)):
             view, extent = depth_image(triangles, right, up, resolution=resolution)
             axis = axes[row, column]
             axis.imshow(view, origin="lower", extent=extent, interpolation="antialiased")
-            axis.set_title(caption, fontsize=11, color="#24313e", pad=7)
+            axis.set_title(f"{direction}: {label}", fontsize=11, color="#24313e", pad=7)
             axis.set_axis_off()
-        axes[row, 0].text(-0.02, 1.20, f"[{kind}] die", transform=axes[row, 0].transAxes,
+        axes[row, 0].text(-0.02, 1.20, title, transform=axes[row, 0].transAxes,
                           color="#24313e", fontsize=15, weight="bold", ha="left")
     figure.text(0.035, 0.95, "Regex Boggle dice · six-face geometry check",
                 fontsize=21, weight="bold", color="#24313e")
