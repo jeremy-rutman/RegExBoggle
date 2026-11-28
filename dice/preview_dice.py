@@ -25,8 +25,8 @@ FACES = (
 )
 
 DICE = (
-    ("ae", "[ae]: replaces E on die 1", ("[ae]", "A", "A", "E", "G", "N")),
-    ("rst", "[rst]: replaces T on die 5", ("[rst]", "A", "O", "O", "T", "W")),
+    ("ae", "[AE]: replaces E on die 1", ("[AE]", "A", "A", "E", "G", "N")),
+    ("rst", "[RST]: replaces T on die 5", ("[RST]", "A", "O", "O", "T", "W")),
 )
 
 

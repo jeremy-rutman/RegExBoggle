@@ -16,8 +16,10 @@ classes; other sets need their own measurements. A single postfix `+`, on a
 board with only literal letters otherwise, is another candidate for an advanced
 variant. Recommendations remain provisional until timed human playtests.
 
-Printable 16 mm replacement dice with `[ae]` and `[rst]` faces, editable CAD
+Printable 16 mm replacement dice with `[AE]` and `[RST]` faces, editable CAD
 source, and a six-face preview are in [dice/](dice/README.md).
+The wildcard letters are small uppercase forms in the same bold font as the
+ordinary letters; the solver treats uppercase and lowercase identically.
 The printable set replaces one `E` on `A A E E G N` and one `T` on
 `A O O T T W`; `T` is the most frequent of `R`, `S`, and `T` in the standard
 dice. These are two different physical dice, and the tables below do not

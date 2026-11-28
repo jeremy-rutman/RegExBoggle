@@ -7,11 +7,11 @@
   "meshes": [
     {
       "file": "regex_die_ae_16mm.stl",
-      "sha256": "a718348872c31f1cca8185d450624c7d0c92aa215a6d7a3f892fb24f66c5697d",
+      "sha256": "effb4abc49caa4b8513238331b93b607c384ff8206fd654396ab4e6edd6072f5",
       "valid": true,
-      "triangles": 3316,
-      "welded_vertices": 1660,
-      "edges": 4974,
+      "triangles": 2496,
+      "welded_vertices": 1250,
+      "edges": 3744,
       "euler_characteristic": 2,
       "boundary_edges": 0,
       "nonmanifold_edges": 0,
@@ -35,16 +35,16 @@
         15.999998092651367,
         15.999998092651367
       ],
-      "signed_volume_mm3": 3931.812554694612,
+      "signed_volume_mm3": 3931.2898213545122,
       "errors": []
     },
     {
       "file": "regex_die_rst_16mm.stl",
-      "sha256": "a317aa4577a750bcf669d30b139e5c71aff30d0260e0e9466a54f26bc516602e",
+      "sha256": "a9a0347a6d6aa240d731bf6773a04ab0ef71011866cf5f58c7eb4fc9bd7741da",
       "valid": true,
-      "triangles": 3676,
-      "welded_vertices": 1840,
-      "edges": 5514,
+      "triangles": 3672,
+      "welded_vertices": 1838,
+      "edges": 5508,
       "euler_characteristic": 2,
       "boundary_edges": 0,
       "nonmanifold_edges": 0,
@@ -68,7 +68,7 @@
         15.999998092651367,
         15.999998092651367
       ],
-      "signed_volume_mm3": 3928.095141049832,
+      "signed_volume_mm3": 3929.9370485695176,
       "errors": []
     }
   ]

@@ -1,10 +1,10 @@
 // Regex Boggle replacement die. Dimensions are millimetres.
-// Change wildcard to "[rst]", or override with openscad -D.
-// [ae] replaces one E on standard die 1 (AAEEGN).
-// [rst] replaces one T on standard die 5 (AOOTTW), a different physical die.
+// Change wildcard to "[RST]", or override with openscad -D.
+// [AE] replaces one E on standard die 1 (AAEEGN).
+// [RST] replaces one T on standard die 5 (AOOTTW), a different physical die.
 // Across STANDARD_DIES the face frequencies are R=5, S=6, T=9.
 
-wildcard = "[ae]";
+wildcard = "[AE]";
 die_size = 16;
 edge_radius = 0.8;
 engraving_depth = 0.6;
@@ -13,16 +13,22 @@ wildcard_width = 11.5;
 letter_font = "DejaVu Sans:style=Bold";
 $fn = 40;
 
+// Keep earlier lowercase selector arguments working, but always engrave
+// uppercase glyphs in the same bold typeface as the ordinary Boggle letters.
+is_ae = wildcard == "[AE]" || wildcard == "[ae]";
+is_rst = wildcard == "[RST]" || wildcard == "[rst]";
+wildcard_label = is_ae ? "[AE]" : "[RST]";
+
 // In order: front (-Y), right (+X), back (+Y), left (-X), bottom (-Z).
 // The wildcard is always on top (+Z).
-ordinary_faces = wildcard == "[ae]"
+ordinary_faces = is_ae
     ? ["A", "A", "E", "G", "N"]
     : ["A", "O", "O", "T", "W"];
 
 assert(die_size >= 12, "Use a die at least 12 mm across for readable lettering");
 assert(edge_radius > 0 && edge_radius < die_size / 4);
 assert(engraving_depth > 0 && engraving_depth < edge_radius);
-assert(wildcard == "[ae]" || wildcard == "[rst]");
+assert(is_ae || is_rst);
 
 module rounded_body() {
     minkowski() {
@@ -55,7 +61,7 @@ module regex_die() {
     translate([0, 0, die_size / 2])
         difference() {
             rounded_body();
-            face_cut(wildcard, [0, 0, 0], true);   // top
+            face_cut(wildcard_label, [0, 0, 0], true);    // top
             face_cut(ordinary_faces[4], [180, 0, 0]);    // bottom
             face_cut(ordinary_faces[0], [90, 0, 0]);     // front (-Y)
             face_cut(ordinary_faces[1], [90, 0, 90]);    // right (+X)

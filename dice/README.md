@@ -4,25 +4,26 @@ Two replacements for **different** standard dice in the repository:
 
 | Model | Standard die | Replaced face | New six faces |
 | --- | --- | --- | --- |
-| `[ae]` | Die 1: `A A E E G N` | One `E` | `A A E [ae] G N` |
-| `[rst]` | Die 5: `A O O T T W` | One `T` | `A O O T [rst] W` |
+| `[AE]` | Die 1: `A A E E G N` | One `E` | `A A E [AE] G N` |
+| `[RST]` | Die 5: `A O O T T W` | One `T` | `A O O T [RST] W` |
 
 Across all 96 faces of `STANDARD_DIES`, `R` appears **5** times, `S` **6**
-times, and `T` **9** times. Thus the `[rst]` wildcard replaces `T`, the most
+times, and `T` **9** times. Thus the `[RST]` wildcard replaces `T`, the most
 common of those three letters. Both classes include the letter they replace.
 
-- [Download the [ae] die](regex_die_ae_16mm.stl)
-- [Download the [rst] die](regex_die_rst_16mm.stl)
+- [Download the [AE] die](regex_die_ae_16mm.stl)
+- [Download the [RST] die](regex_die_rst_16mm.stl)
 
 Both models are **16 × 16 × 16 mm**, with nominal **0.8 mm rounded edges** and
 **0.6 mm recessed lettering**. The wildcard is engraved on the top face. The
-five ordinary letters are uppercase; wildcard labels are exactly `[ae]` and
-`[rst]`. STL coordinates use millimetres. The bottom face is positioned at Z=0
-within STL float precision, ready to place on a slicer's build plate.
+wildcard labels are **`[AE]` and `[RST]` in small uppercase letters**, using
+the same bold typeface as the five ordinary uppercase letters. STL coordinates
+use millimetres. The bottom face is positioned at Z=0 within STL float precision,
+ready to place on a slicer's build plate.
 
-| Face | `[ae]` die | `[rst]` die |
+| Face | `[AE]` die | `[RST]` die |
 | --- | --- | --- |
-| Top (+Z) | `[ae]` | `[rst]` |
+| Top (+Z) | `[AE]` | `[RST]` |
 | Front (−Y) | A | A |
 | Right (+X) | A | O |
 | Back (+Y) | E | O |
@@ -46,7 +47,7 @@ OpenSCAD and the **DejaVu Sans Bold** font:
 
 ```bash
 openscad --hardwarnings --export-format binstl -o dice/regex_die_ae_16mm.stl dice/regex_dice.scad
-openscad --hardwarnings --export-format binstl -D 'wildcard="[rst]"' -o dice/regex_die_rst_16mm.stl dice/regex_dice.scad
+openscad --hardwarnings --export-format binstl -D 'wildcard="[RST]"' -o dice/regex_die_rst_16mm.stl dice/regex_dice.scad
 ```
 
 For another size, set `die_size` in the source or add `-D 'die_size=18'` to
