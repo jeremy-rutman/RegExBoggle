@@ -7,11 +7,11 @@
   "meshes": [
     {
       "file": "regex_die_ae_16mm.stl",
-      "sha256": "effb4abc49caa4b8513238331b93b607c384ff8206fd654396ab4e6edd6072f5",
+      "sha256": "ad80ee70e72af5133918b13cceda99e78bbd136bce602763d53464da9c4380ad",
       "valid": true,
-      "triangles": 2496,
-      "welded_vertices": 1250,
-      "edges": 3744,
+      "triangles": 5392,
+      "welded_vertices": 2698,
+      "edges": 8088,
       "euler_characteristic": 2,
       "boundary_edges": 0,
       "nonmanifold_edges": 0,
@@ -20,31 +20,31 @@
       "surface_components": 1,
       "bounds_mm": [
         [
-          -7.999999046325684,
-          -7.999999046325684,
-          9.5367431640625e-07
+          -8.0,
+          -8.0,
+          0.0
         ],
         [
-          7.999999046325684,
-          7.999999046325684,
-          15.999999046325684
+          8.0,
+          8.0,
+          16.0
         ]
       ],
       "dimensions_mm": [
-        15.999998092651367,
-        15.999998092651367,
-        15.999998092651367
+        16.0,
+        16.0,
+        16.0
       ],
-      "signed_volume_mm3": 3931.2898213545122,
+      "signed_volume_mm3": 3705.490070355979,
       "errors": []
     },
     {
       "file": "regex_die_rst_16mm.stl",
-      "sha256": "a9a0347a6d6aa240d731bf6773a04ab0ef71011866cf5f58c7eb4fc9bd7741da",
+      "sha256": "0d3db3a26310a305107484680de9dbaeacbb82ecb698531a9fb1886eff012493",
       "valid": true,
-      "triangles": 3672,
-      "welded_vertices": 1838,
-      "edges": 5508,
+      "triangles": 7256,
+      "welded_vertices": 3630,
+      "edges": 10884,
       "euler_characteristic": 2,
       "boundary_edges": 0,
       "nonmanifold_edges": 0,
@@ -53,22 +53,88 @@
       "surface_components": 1,
       "bounds_mm": [
         [
-          -7.999999046325684,
-          -7.999999046325684,
-          9.5367431640625e-07
+          -8.0,
+          -8.0,
+          0.0
         ],
         [
-          7.999999046325684,
-          7.999999046325684,
-          15.999999046325684
+          8.0,
+          8.0,
+          16.0
         ]
       ],
       "dimensions_mm": [
-        15.999998092651367,
-        15.999998092651367,
-        15.999998092651367
+        16.0,
+        16.0,
+        16.0
       ],
-      "signed_volume_mm3": 3929.9370485695176,
+      "signed_volume_mm3": 3708.197255541054,
+      "errors": []
+    },
+    {
+      "file": "regex_die_plus_16mm.stl",
+      "sha256": "69eb60b5a60b2f619d7d11178e10ae8844f826eff68aaccc8281991ba17c30ab",
+      "valid": true,
+      "triangles": 5692,
+      "welded_vertices": 2848,
+      "edges": 8538,
+      "euler_characteristic": 2,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "degenerate_triangles": 0,
+      "surface_components": 1,
+      "bounds_mm": [
+        [
+          -8.0,
+          -8.0,
+          0.0
+        ],
+        [
+          8.0,
+          8.0,
+          16.0
+        ]
+      ],
+      "dimensions_mm": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "signed_volume_mm3": 3729.609684060875,
+      "errors": []
+    },
+    {
+      "file": "regex_die_star_16mm.stl",
+      "sha256": "d31e186e97b9083b2fd72f9a7bcbab994a1a2beb30b3917dfb02bb4a312740ca",
+      "valid": true,
+      "triangles": 5840,
+      "welded_vertices": 2922,
+      "edges": 8760,
+      "euler_characteristic": 2,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "degenerate_triangles": 0,
+      "surface_components": 1,
+      "bounds_mm": [
+        [
+          -8.0,
+          -8.0,
+          0.0
+        ],
+        [
+          8.0,
+          8.0,
+          16.0
+        ]
+      ],
+      "dimensions_mm": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "signed_volume_mm3": 3735.74914464044,
       "errors": []
     }
   ]

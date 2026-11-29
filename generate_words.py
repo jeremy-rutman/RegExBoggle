@@ -23,6 +23,24 @@ STANDARD_DIES = [
 ALTERNATE_DIES = [die[:] for die in STANDARD_DIES]
 ALTERNATE_DIES[0][0] = "."
 
+# The printable dice in dice/: each special face replaces one copy of E or T,
+# the two most frequent faces in STANDARD_DIES (11 and 9 of 96), on four
+# different dice that each keep another copy. Values: zero-based die, removed face.
+PRINTED_FACES = {"[AE]": (0, "E"), "[RST]": (4, "T"), "+": (10, "E"), "*": (8, "T")}
+
+
+def with_printed_faces(dice: Sequence[Sequence[str]] = STANDARD_DIES,
+                       faces: dict[str, tuple[int, str]] = PRINTED_FACES,
+                       ) -> list[list[str]]:
+    """Copy the dice, replacing the first listed copy of each removed face."""
+    result = [list(die) for die in dice]
+    for special, (index, removed) in faces.items():
+        result[index][result[index].index(removed)] = special
+    return result
+
+
+PRINTED_DIES = with_printed_faces()
+
 
 def read_dictionary(dictionaryname: str | Path = DICTIONARY_PATH,
                     min_word_length: int = 3) -> set[str]:
@@ -317,14 +335,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--boards", type=int, default=100)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--dice", choices=("standard", "alternate"), default="standard")
+    parser.add_argument("--dice", choices=("standard", "alternate", "printed"),
+                        default="standard",
+                        help="printed is the four-die set in dice/; alternate is the legacy dot face")
     parser.add_argument("--dictionary", type=Path, default=DICTIONARY_PATH)
     args = parser.parse_args()
     if args.boards < 1:
         parser.error("--boards must be positive")
     solver = BoggleSolver(read_dictionary(args.dictionary))
-    counts = board_stats(STANDARD_DIES if args.dice == "standard" else ALTERNATE_DIES,
-                         samples=args.boards, seed=args.seed, solver=solver)
+    dice = {"standard": STANDARD_DIES, "alternate": ALTERNATE_DIES,
+            "printed": PRINTED_DIES}[args.dice]
+    counts = board_stats(dice, samples=args.boards, seed=args.seed, solver=solver)
     print(f"{args.boards} boards; seed={args.seed}; dice={args.dice}; dictionary={len(solver.words)} words")
     print(f"mean={statistics.mean(counts):.2f}; median={statistics.median(counts):g}; "
           f"sd={statistics.pstdev(counts):.2f}; min={min(counts)}; max={max(counts)}")

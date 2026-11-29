@@ -16,14 +16,17 @@ classes; other sets need their own measurements. A single postfix `+`, on a
 board with only literal letters otherwise, is another candidate for an advanced
 variant. Recommendations remain provisional until timed human playtests.
 
-Printable 16 mm replacement dice with `[AE]` and `[RST]` faces, editable CAD
-source, and a six-face preview are in [dice/](dice/README.md).
-The wildcard letters are small uppercase forms in the same bold font as the
-ordinary letters; the solver treats uppercase and lowercase identically.
-The printable set replaces one `E` on `A A E E G N` and one `T` on
-`A O O T T W`; `T` is the most frequent of `R`, `S`, and `T` in the standard
-dice. These are two different physical dice, and the tables below do not
-measure that exact paired replacement configuration.
+Printable 16 mm Boggle-style replacement dice with `[AE]`, `[RST]`, postfix
+`+`, and postfix `*` faces, editable CAD source, and a six-face preview are in
+[dice/](dice/README.md). Each special face replaces one `E` or one `T`, the
+two most frequent faces in the standard set, on four different dice (1, 5,
+11, and 9) that each keep another copy of that letter. The wildcard letters
+are uppercase in the same bold font as the ordinary letters; the solver
+treats uppercase and lowercase identically. Over 1,000 paired rolls the full
+four-die set raises the mean from 98.9 to 124.1 words (1.25×). About half
+the rolls show no special face and are unchanged, while the 124 rolls showing
+two or more special faces average 195.8 words. The tables below measure
+guaranteed tiles, not that physical set; `dice/README.md` has the breakdown.
 
 Do not start with unrestricted `.`, multiple dots, variable-length wildcard
 faces, or the legacy infix `-`. In particular, distinguish postfix `*` (repeat
@@ -163,6 +166,7 @@ paired study, or run the historical audit:
 
 ```bash
 python3 generate_words.py --boards 100 --seed 20261128
+python3 generate_words.py --boards 100 --seed 20261128 --dice printed
 python3 generate_words.py --boards 100 --seed 20261128 --dice alternate
 python3 analyze_variants.py --boards 1000 --seed 20261128
 python3 audit_history.py
@@ -186,11 +190,13 @@ and requires Matplotlib:
 python3 plot_results.py
 ```
 
-The 35 regression tests include an independent oracle that enumerates all
+The 38 regression tests include an independent oracle that enumerates all
 simple paths on tiny boards and fullmatches each resulting pattern with
 Python's regex engine. It checks mixed operators as well as literal leaves,
 long words, case normalization, `Qu`, diagonals, non-reuse, nullable atoms, and
-physical-cell constraints.
+physical-cell constraints. Three tests cover the printed dice: each special
+face replaces `E` or `T` once on a distinct die, every face is a valid solver
+tile, and the OpenSCAD face table matches `PRINTED_FACES`.
 
 For a trial board with one guaranteed restricted wildcard:
 

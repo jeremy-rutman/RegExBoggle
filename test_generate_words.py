@@ -5,6 +5,7 @@ does not depend on the solver's trie or its incremental pattern interpreter.
 Run with ``python3 -m unittest -v``.
 """
 
+from collections import Counter
 import contextlib
 import io
 import itertools
@@ -17,7 +18,8 @@ import sys
 import tempfile
 import unittest
 
-from generate_words import BoggleSolver, STANDARD_DIES, generate_boggleboard, read_dictionary
+from generate_words import (BoggleSolver, PRINTED_DIES, PRINTED_FACES, STANDARD_DIES,
+                            generate_boggleboard, read_dictionary)
 
 
 def path_pattern(tiles):
@@ -309,6 +311,55 @@ class DictionaryAndGenerationTests(unittest.TestCase):
                                 timeout=10, check=True)
         self.assertEqual(result.stdout, "")
         self.assertEqual(result.stderr, "")
+
+
+class PrintedDiceTests(unittest.TestCase):
+    """The physical dice in dice/ replace E or T, each on a different die."""
+
+    def test_each_special_face_replaces_a_most_frequent_letter_once(self):
+        self.assertEqual(set(PRINTED_FACES), {"[AE]", "[RST]", "+", "*"})
+        self.assertEqual(len({index for index, _ in PRINTED_FACES.values()}), 4)
+        frequencies = Counter(face for die in STANDARD_DIES for face in die)
+        most_frequent = {face for face, _ in frequencies.most_common(2)}
+        self.assertEqual(most_frequent, {"E", "T"})
+        changed = 0
+        for index, (original, printed) in enumerate(zip(STANDARD_DIES, PRINTED_DIES)):
+            differences = [(old, new) for old, new in zip(original, printed) if old != new]
+            if not differences:
+                continue
+            changed += 1
+            self.assertEqual(len(differences), 1)
+            removed, special = differences[0]
+            self.assertEqual(PRINTED_FACES[special], (index, removed))
+            self.assertIn(removed, most_frequent)
+            self.assertIn(removed, printed, "the die keeps another copy of the letter")
+        self.assertEqual(changed, 4)
+        self.assertIsNot(PRINTED_DIES[0], STANDARD_DIES[0])
+
+    def test_printed_faces_are_valid_solver_tiles(self):
+        solver = BoggleSolver({"cat", "caat", "crt", "cart", "sat", "eat"})
+        self.assertEqual(solver.find_words([["C", "[AE]", "T"]]), ["cat"])
+        self.assertEqual(solver.find_words([["[RST]", "A", "T"]]), ["sat"])
+        self.assertEqual(solver.find_words([["C", "A", "+", "T"]], min_tiles=4),
+                         ["caat", "cat"])
+        self.assertEqual(solver.find_words([["C", "A", "*", "T"]], min_tiles=4),
+                         ["caat", "cat"])
+        board = generate_boggleboard(PRINTED_DIES, rng=random.Random(3))
+        solver.find_words(board)  # No face of the printed set is rejected.
+
+    def test_openscad_source_matches_the_python_table(self):
+        source = (Path(__file__).resolve().parent / "dice" / "regex_dice.scad").read_text()
+        rows = re.findall(r'^\s*\["([^"]+)",\s*(\d+),\s*"([A-Za-z]+)",\s*\[([^\]]*)\]\],',
+                          source, re.MULTILINE)
+        table = {special: (int(number) - 1, removed, re.findall(r'"([A-Za-z]+)"', faces))
+                 for special, number, removed, faces in rows}
+        self.assertEqual(set(table), set(PRINTED_FACES))
+        for special, (index, removed) in PRINTED_FACES.items():
+            scad_index, scad_removed, remaining = table[special]
+            self.assertEqual((scad_index, scad_removed), (index, removed), special)
+            expected = list(STANDARD_DIES[index])
+            expected.remove(removed)
+            self.assertEqual(remaining, expected, special)
 
 
 if __name__ == "__main__":
